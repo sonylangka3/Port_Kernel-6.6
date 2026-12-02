@@ -1,0 +1,29 @@
+name: Build Camellia Kernel 6.6
+
+on:
+  push:
+    branches:
+      - camellia-mod-v1
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison build-essential ccache clang lld llvm \
+            cpio flex git libelf-dev libssl-dev python3 zip
+
+      - name: Build kernel and modules
+        env:
+          CLANG_BIN: /usr/bin
+          JOBS: "4"
+        run: |
+          bash camellia/build.sh
+          find out -name "*mmc*.ko" -o -name "*sd*.ko" -o -name "Image" -o -name "*.zip" || true
