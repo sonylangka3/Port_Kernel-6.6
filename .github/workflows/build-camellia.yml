@@ -18,12 +18,24 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             bc bison build-essential ccache clang lld llvm \
-            cpio flex git libelf-dev libssl-dev python3 zip
+            cpio flex git kmod libelf-dev libssl-dev \
+            device-tree-compiler python3 zip
 
-      - name: Build kernel and modules
+      - name: Build kernel with SUKISU=1
         env:
           CLANG_BIN: /usr/bin
+          SUKISU: "1"
           JOBS: "4"
         run: |
           bash camellia/build.sh
-          find out -name "*mmc*.ko" -o -name "*sd*.ko" -o -name "Image" -o -name "*.zip" || true
+          find out -name "Image" -o -name "*mmc*.ko" -o -name "*sd*.ko" -o -name "*.zip" || true
+
+      - name: Upload build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: camellia-sukisu-kernel
+          path: |
+            out/kernel/arch/arm64/boot/Image
+            out/**/*.ko
+            out/**/*.zip
+          if-no-files-found: warn
