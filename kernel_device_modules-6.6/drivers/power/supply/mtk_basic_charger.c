@@ -471,6 +471,7 @@ static int do_algorithm(struct mtk_charger *info)
 
 	pdata = &info->chg_data[CHG1_SETTING];
 	charger_dev_is_charging_done(info->chg1_dev, &chg_done);
+	chg_done = false;
 	is_basic = select_charging_current_limit(info, &info->setting);
 
 	if (info->cschg1_dev && info->cs_with_gauge
