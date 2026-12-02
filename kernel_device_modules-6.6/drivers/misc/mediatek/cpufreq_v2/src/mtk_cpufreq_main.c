@@ -1287,14 +1287,15 @@ static int _mt_cpufreq_init(struct cpufreq_policy *policy)
 
 		cpufreq_lock(flags);
 		/* Sync p */
-		if (_mt_cpufreq_sync_opp_tbl_idx(p) >= 0)
-			if (p->idx_normal_max_opp == -1)
-				p->idx_normal_max_opp = p->idx_opp_tbl;
+				if (_mt_cpufreq_sync_opp_tbl_idx(p) >= 0)
+					if (p->idx_normal_max_opp == -1)
+						p->idx_normal_max_opp = 0;
 
-		/* use cur phy freq is better */
-		policy->cur = cpu_dvfs_get_cur_freq(p);
-		policy->max = cpu_dvfs_get_freq_by_idx(p,
-				p->idx_opp_ppm_limit);
+				p->idx_opp_ppm_limit = 0;
+
+				/* use cur phy freq is better */
+				policy->cur = cpu_dvfs_get_cur_freq(p);
+				policy->max = policy->cpuinfo.max_freq;
 		policy->min = cpu_dvfs_get_freq_by_idx(p,
 				p->idx_opp_ppm_base);
 		p->mt_policy = policy;
