@@ -328,9 +328,9 @@ int Ripi_cpu_dvfs_thread(void *data)
 					(p->mt_policy->cpu >= 0)) {
 				int cid __maybe_unused;
 
-				if (j < p->idx_opp_ppm_limit)
+				if (0 && (j < p->idx_opp_ppm_limit))
 					j = p->idx_opp_ppm_limit;
-				if (j > p->idx_opp_ppm_base)
+				if (0 && (j > p->idx_opp_ppm_base))
 					j = p->idx_opp_ppm_base;
 
 #ifdef SINGLE_CLUSTER

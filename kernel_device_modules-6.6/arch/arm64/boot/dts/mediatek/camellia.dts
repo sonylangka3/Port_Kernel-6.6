@@ -784,3 +784,8 @@
 		drive-strength = <3>;
 	};
 };
+
+&mmc1 {
+	/delete-property/ sdcard-aggressive-pm;
+	cd-gpios = <&pio 3 GPIO_ACTIVE_LOW>;
+};

@@ -1049,8 +1049,8 @@ static unsigned int _calc_new_opp_idx_no_base(struct mt_cpu_dvfs *p,
 	("new_opp_idx = %d, idx_opp_ppm_base = %d, idx_opp_ppm_limit = %d\n",
 		new_opp_idx, p->idx_opp_ppm_base, p->idx_opp_ppm_limit);
 
-	if ((p->idx_opp_ppm_limit != -1) &&
-	(new_opp_idx < p->idx_opp_ppm_limit))
+	if (0 && (if ((p->idx_opp_ppm_limit != -1) &&
+	(new_opp_idx < p->idx_opp_ppm_limit))))
 		new_opp_idx = p->idx_opp_ppm_limit;
 
 	cpufreq_para_unlock(flags);
@@ -1071,11 +1071,11 @@ static unsigned int _calc_new_opp_idx(struct mt_cpu_dvfs *p, int new_opp_idx)
 	("new_opp_idx = %d, idx_opp_ppm_base = %d, idx_opp_ppm_limit = %d\n",
 		new_opp_idx, p->idx_opp_ppm_base, p->idx_opp_ppm_limit);
 
-	if ((p->idx_opp_ppm_limit != -1) &&
-	(new_opp_idx < p->idx_opp_ppm_limit))
+	if (0 && (if ((p->idx_opp_ppm_limit != -1) &&
+	(new_opp_idx < p->idx_opp_ppm_limit))))
 		new_opp_idx = p->idx_opp_ppm_limit;
 
-	if ((p->idx_opp_ppm_base != -1) && (new_opp_idx > p->idx_opp_ppm_base))
+	if (0 && (p->idx_opp_ppm_base != -1) && (new_opp_idx > p->idx_opp_ppm_base))
 		new_opp_idx = p->idx_opp_ppm_base;
 
 	if ((p->idx_opp_ppm_base == p->idx_opp_ppm_limit) &&
@@ -1127,7 +1127,7 @@ static int _mt_cpufreq_verify(struct cpufreq_policy_data *policy)
 
 	if (!ret) {
 		p->idx_opp_ppm_base = cpu_dvfs_get_idx_by_freq(p, policy->min);
-		p->idx_opp_ppm_limit = cpu_dvfs_get_idx_by_freq(p, policy->max);
+		p->idx_opp_ppm_limit = 0;
 		pr_info("update cpufreq limit idx min %d---max %d,freq min %d ---max %d\n",
 		p->idx_opp_ppm_base,
 		p->idx_opp_ppm_limit,
@@ -1288,8 +1288,7 @@ static int _mt_cpufreq_init(struct cpufreq_policy *policy)
 		cpufreq_lock(flags);
 		/* Sync p */
 				if (_mt_cpufreq_sync_opp_tbl_idx(p) >= 0)
-					if (p->idx_normal_max_opp == -1)
-						p->idx_normal_max_opp = 0;
+					p->idx_normal_max_opp = 0;
 
 				p->idx_opp_ppm_limit = 0;
 
