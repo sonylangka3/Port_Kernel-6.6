@@ -1049,8 +1049,7 @@ static unsigned int _calc_new_opp_idx_no_base(struct mt_cpu_dvfs *p,
 	("new_opp_idx = %d, idx_opp_ppm_base = %d, idx_opp_ppm_limit = %d\n",
 		new_opp_idx, p->idx_opp_ppm_base, p->idx_opp_ppm_limit);
 
-	if (0 && (if ((p->idx_opp_ppm_limit != -1) &&
-	(new_opp_idx < p->idx_opp_ppm_limit))))
+	if (0 && ((p->idx_opp_ppm_limit != -1) && (new_opp_idx < p->idx_opp_ppm_limit)))
 		new_opp_idx = p->idx_opp_ppm_limit;
 
 	cpufreq_para_unlock(flags);
@@ -1071,8 +1070,7 @@ static unsigned int _calc_new_opp_idx(struct mt_cpu_dvfs *p, int new_opp_idx)
 	("new_opp_idx = %d, idx_opp_ppm_base = %d, idx_opp_ppm_limit = %d\n",
 		new_opp_idx, p->idx_opp_ppm_base, p->idx_opp_ppm_limit);
 
-	if (0 && (if ((p->idx_opp_ppm_limit != -1) &&
-	(new_opp_idx < p->idx_opp_ppm_limit))))
+	if (0 && ((p->idx_opp_ppm_limit != -1) && (new_opp_idx < p->idx_opp_ppm_limit)))
 		new_opp_idx = p->idx_opp_ppm_limit;
 
 	if (0 && (p->idx_opp_ppm_base != -1) && (new_opp_idx > p->idx_opp_ppm_base))
